@@ -51,15 +51,19 @@
 
 ### Часть 1: вывод sshd -T (фрагмент с изменёнными параметрами), вывод who и ss, команды scp.
 
-- [Вывод sshd -T](./assets/sshd_output_1.png)
-- [Вывод who](./assets/ssh_sessions.png)
-- [Вывод ss](./assets/ss_out.png)
+[Вывод sshd -T](./assets/sshd_output_1.png)
 
-- [scp in](./assets/scp_1.png)
-- [scp in result](./assets/scp_2.png)
+[Вывод who](./assets/ssh_sessions.png)
 
-- [scp out](./assets/scp_3.png)
-- [scp out result](./assets/scp_4.png)
+[Вывод ss](./assets/ss_out.png)
+
+[scp in](./assets/scp_1.png)
+
+[scp in result](./assets/scp_2.png)
+
+[scp out](./assets/scp_3.png)
+
+[scp out result](./assets/scp_4.png)
 
 ### Часть 2: скрипт script31, вывод id, фрагменты /etc/passwd и /etc/group.
 
@@ -113,9 +117,11 @@ done
 
 [Вывод и результат script31](./assets/users.png)
 
-- [id output](./assets/id_output.png)
-- [passwd](./assets/passwd.png)
-- [group](./assets/groups.png)
+[id output](./assets/id_output.png)
+
+[passwd](./assets/passwd.png)
+
+[group](./assets/groups.png)
 
 ### Часть 3: вывод прав всех созданных каталогов и файлов (п. 6).
 
@@ -123,9 +129,11 @@ done
 
 ### Часть 4: изменённые параметры sshd, команды ssh и scp с ключом.
 
-- [Вывод sshd -T](./assets/sshd_output.png)
-- [Загрузка скрипта с явным указанием ключа](./assets/scp_pubkey.png)
-- [Подключение по ssh](./assets/ssh_connect.png)
+[Вывод sshd -T](./assets/sshd_output.png)
+
+[Загрузка скрипта с явным указанием ключа](./assets/scp_pubkey.png)
+
+[Подключение по ssh](./assets/ssh_connect.png)
 
 ### Часть 5: файл /etc/sudoers.d/u1, вывод проверок ограничений, цепочка PID–PPID, скрипт script32, результаты эксперимента с SIGHUP (с nohup и без).
 
