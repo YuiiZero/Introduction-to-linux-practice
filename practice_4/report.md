@@ -53,47 +53,47 @@
 
 **вывод lsblk**
 
-[вывод lsblk](./assets/1_lsblk.png)
+![вывод lsblk](./assets/1_lsblk.png)
 
 **blockdev**
 
-[blockdev](./assets/1_blockdev.png)
+![blockdev](./assets/1_blockdev.png)
 
 **df -h**
 
-[dfh](./assets/1_df.png)
+![dfh](./assets/1_df.png)
 
 ### Часть 2: вывод tune2fs (корневая ФС, значения до и после изменения резерва), вывод df -i.
 
 **tune2fs (до изменения резерва)**
 
-[](./assets/2_tune2fs_before.png)
+![](./assets/2_tune2fs_before.png)
 
 **tune2fs (после изменения резерва)**
 
-[tune2fs (после изменения резерва)](./assets/2_tune2fs_after.png)
+![tune2fs (после изменения резерва)](./assets/2_tune2fs_after.png)
 
 **вывод df -i**
 
-[dfi](./assets/2_dfi.png)
+![dfi](./assets/2_dfi.png)
 
 ### Часть 3: fdisk -l до и после, команды resize2fs.
 
 **fdisk -l (до)**
 
-[fdisk -l (до)](./assets/3_fdisk_before.png)
+![fdisk -l (до)](./assets/3_fdisk_before.png)
 
 **fdisk -l (после)**
 
-[fdisk -l (после)](./assets/3_fdisk_after.png)
+![fdisk -l (после)](./assets/3_fdisk_after.png)
 
 **команды resize2fs**
 
-[resize2fs](./assets/3_resize2fs.png)
+![resize2fs](./assets/3_resize2fs.png)
 
 Размер файловой системы увеличился до размера раздела `sdb1`, то есть до `2GB`.
 
-[dfh_after](./assets/3_dfh_after.png)
+![dfh_after](./assets/3_dfh_after.png)
 
 ### Часть 4. Логические тома LVM
 
@@ -101,55 +101,55 @@
 
 До создания томов:
 
-[lsblk before](./assets/4_lsblk.png)
+![lsblk before](./assets/4_lsblk.png)
 
 После создания томов (до расширения `lv_linear`):
 
-[lsblk each](./assets/4_lsblk_each_v.png)
+![lsblk each](./assets/4_lsblk_each_v.png)
 
 После создания томов (после расширения `lv_linear`)
 
-[lsblk after](./assets/4_lsblk_after.png)
+![lsblk after](./assets/4_lsblk_after.png)
 
 **vgs/vgdisplay**
 
-[vgdisplay_gr01](./assets/4_vgdisplay_gr01.png)
+![vgdisplay_gr01](./assets/4_vgdisplay_gr01.png)
 
-[vgdisplay_gr02](./assets/4_vgdisplay_gr02.png)
+![vgdisplay_gr02](./assets/4_vgdisplay_gr02.png)
 
-[vgdisplay_gr03](./assets/4_vgdisplay_gr03.png)
+![vgdisplay_gr03](./assets/4_vgdisplay_gr03.png)
 
 **lvs/lvdisplay**
 
-[lvdisplay_linear](./assets/4_lvdisplay_linear.png)
+![lvdisplay_linear](./assets/4_lvdisplay_linear.png)
 
-[lvdisplay_stripe](./assets/4_lvdisplay_stripe.png)
+![lvdisplay_stripe](./assets/4_lvdisplay_stripe.png)
 
-[lvdisplay_mirror](./assets/4_lvdisplay_mirror.png)
+![lvdisplay_mirror](./assets/4_lvdisplay_mirror.png)
 
 Списки групп и логических томов:
 
-[pvs_lvs](./assets/4_vgs_lvs.png)
+![pvs_lvs](./assets/4_vgs_lvs.png)
 
 **df -hT для каждого тома**
 
 До расширения `lv_linear`:
 
-[df -hT](./assets/4_df_before.png)
+![df -hT](./assets/4_df_before.png)
 
 После расширения `lv_linear`:
 
-[df -hT](./assets/4_df_after.png)
+![df -hT](./assets/4_df_after.png)
 
 ### Часть 5: текст /etc/fstab, вывод findmnt после перезагрузки.
 
 **текст /etc/fstab**
 
-[текст /etc/fstab](./assets/5_etc_fstab.png)
+![текст /etc/fstab](./assets/5_etc_fstab.png)
 
 **вывод findmnt после перезагрузки**
 
-[вывод findmnt после перезагрузки](./assets/5_findmnt_after_reboot.png)
+![вывод findmnt после перезагрузки](./assets/5_findmnt_after_reboot.png)
 
 ### Часть 6: последовательность команд сценария А, команды сценария Б и результат сравнения файлов.
 
@@ -157,45 +157,45 @@
 
 1. Посмотреть, смотрировался ли `/mnt/vol3`:
 
-[шаг 1](./assets/5_step1_findmnt.png)
+![шаг 1](./assets/5_step1_findmnt.png)
 
 2. Посмотреть ошибку в журнале:
 
-[шаг 2](./assets/5_step2_journalctl.png)
+![шаг 2](./assets/5_step2_journalctl.png)
 
 3. Вывести все PV, VG и LV:
 
-[шаг 3](./assets/5_seqA_v_lists.png)
+![шаг 3](./assets/5_seqA_v_lists.png)
 
 4. В выводе видим предупреждение о отсутствующем PV из `gr03`.
 
-[шаг 3 продолжение](./assets/5_seqA_lvs_wflags.png)
+![шаг 3 продолжение](./assets/5_seqA_lvs_wflags.png)
 
 Также видим, что зеркало в `gr03` не определено и отмечено как `[unknown]`.
 
 5. Запускаем том `lv_mirror` в аварийном режиме, монтируем и смотрим, сохранились ли данные:
 
-[шаг 5](./assets/5_seqA_emergency_mount.png)
+![шаг 5](./assets/5_seqA_emergency_mount.png)
 
 Данные сохранились, файл `mirror_file.txt` содержит нужный текст.
 
 6. Находим новый носитель, создаём раздел.
 
-[шаг6_1](./assets/5_seqA_lsblk.png)
+![шаг6_1](./assets/5_seqA_lsblk.png)
 
-[шаг6_2](./assets/5_seqA_fdisk.png)
+![шаг6_2](./assets/5_seqA_fdisk.png)
 
-[шаг6_3](./assets/5_seqA_partition.png)
+![шаг6_3](./assets/5_seqA_partition.png)
 
 7. Добавляем его в группу `gr03`, восстанавливаем зеркало, удаляем отсутствующий PV.
 
-[шаг7_1](./assets/5_seqA_vgextend.png)
+![шаг7_1](./assets/5_seqA_vgextend.png)
 
-[шаг7_2](./assets/5_seqA_repair_mirror.png)
+![шаг7_2](./assets/5_seqA_repair_mirror.png)
 
 8. Убеждаемся, что том снова избыточен.
 
-[шаг 8](./assets/5_seqA_ensure.png)
+![шаг 8](./assets/5_seqA_ensure.png)
 
 **последовательность команд сценария Б**
 
@@ -222,27 +222,27 @@ done
 
 Проверка работы:
 
-[шаг 1](./assets/5_seqB_tail.png)
+![шаг 1](./assets/5_seqB_tail.png)
 
 В результате видим, как в реальном времени файл заполняется датой раз в 3 секунды.
 
 3. Создаём снапшот и монтируем только для чтения в `/mnt/snap`
 
-[шаг 2](./assets/5_seqB_snap.png)
+![шаг 2](./assets/5_seqB_snap.png)
 
 4. Немного ждём и останавливаем процесс записи в файл.
 
-[шаг 3](./assets/5_seqB_term.png)
+![шаг 3](./assets/5_seqB_term.png)
 
 5. Смотрим разницу между `live.txt` в снапшоте и `live.txt` в `mnt/vol1`.
 
-[шаг 4](./assets/5_seqB_diff.png)
+![шаг 4](./assets/5_seqB_diff.png)
 
 Как видно, снапшот не копирует полностью том, как это делает зеркало. Он только лишь сохраняет разницу между состояниями.
 
 6. Отмонтируем и удалим снапшот.
 
-[шаг 5](./assets/5_seqB_lvremove.png)
+![шаг 5](./assets/5_seqB_lvremove.png)
 
 ### Часть 7: script_passport_v4.sh, сгенерированный им отчёт (для ВМ с LVM и без LVM), содержимое лога.
 
