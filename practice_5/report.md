@@ -196,6 +196,7 @@ Dockerfile  from_container  from_host
 
 **Публикация порта**
 
+```
 sra-1@debian:~/docker$ sudo docker run -d --name web -p 8080:80 nginx
 2321a79969b6b272a920f9cf788d54e76b827bd7f70f6710e1d196372c71698a
 sra-1@debian:~/docker$ curl http://localhost:8080
@@ -230,6 +231,7 @@ security features and capabilities please refer to
 sra-1@debian:~/docker$ ss -ltnp | grep 8080
 LISTEN 0      4096         0.0.0.0:8080      0.0.0.0:*
 LISTEN 0      4096            [::]:8080         [::]:*
+```
 
 **Создание сети и пинг подключённого контейнера**
 
